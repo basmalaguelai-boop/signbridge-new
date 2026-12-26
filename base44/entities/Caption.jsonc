@@ -1,0 +1,48 @@
+{
+  "name": "Caption",
+  "type": "object",
+  "properties": {
+    "roomCode": {
+      "type": "string",
+      "description": "Room the caption belongs to. Empty when signing outside a call."
+    },
+    "text": {
+      "type": "string",
+      "description": "The caption line itself."
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "sign",
+        "speech"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "sign"
+    },
+    "createdAt": {
+      "type": "string",
+      "description": "ISO timestamp of when the caption was produced."
+    }
+  },
+  "required": [
+    "text",
+    "source"
+  ],
+  "rls": {
+    "read": {},
+    "create": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

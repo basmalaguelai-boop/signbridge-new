@@ -1,0 +1,74 @@
+{
+  "name": "SignCorrection",
+  "type": "object",
+  "properties": {
+    "gloss": {
+      "type": "string",
+      "description": "What the recogniser produced, e.g. SORRY."
+    },
+    "suggested": {
+      "type": "string",
+      "description": "What the signer says they actually signed, in gloss form."
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Confidence the recogniser reported for the wrong reading."
+    },
+    "context": {
+      "type": "string",
+      "description": "The sentence or room the correction came from, so a reviewer can judge it."
+    },
+    "consented": {
+      "type": "boolean",
+      "description": "The signer explicitly agreed that this correction may be used as training data. No landmark or video sample is stored without it."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "validated",
+        "rejected"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "pending"
+    },
+    "reviewerNote": {
+      "type": "string",
+      "description": "Why a reviewer accepted or rejected the correction."
+    }
+  },
+  "required": [
+    "gloss",
+    "suggested",
+    "status"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

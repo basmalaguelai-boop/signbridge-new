@@ -1,0 +1,56 @@
+{
+  "name": "SignTake",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "The sign this take belongs to, e.g. HELLO."
+    },
+    "landmarks": {
+      "type": "string",
+      "description": "One CSV row of 84 numbers per frame. Landmarks only, never video."
+    },
+    "frames": {
+      "type": "number",
+      "description": "How many frames the take holds."
+    },
+    "owner": {
+      "type": "string",
+      "description": "Email of the person who recorded the take."
+    }
+  },
+  "required": [
+    "label",
+    "landmarks"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

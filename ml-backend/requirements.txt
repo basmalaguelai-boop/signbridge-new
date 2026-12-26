@@ -1,0 +1,33 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+python-multipart==0.0.20
+
+# numpy is pinned to the 1.x line: mediapipe 0.10.20 and opencv 4.10 are built
+# against it, and a 2.x install breaks the hand landmarker at import.
+numpy==1.26.4
+
+huggingface_hub==0.26.2
+
+# The isolated-word model is a torch graph; PyPI's linux wheel already carries
+# CUDA 12.4, so the same requirements file serves a CPU host and a GPU host.
+torch==2.5.1
+torchvision==0.20.1
+
+# Continuous translation: Qwen3-VL support landed in transformers 4.57.
+transformers>=4.57.0
+peft>=0.13.0
+accelerate>=1.0.0
+safetensors>=0.4.5
+qwen-vl-utils>=0.0.11
+pillow>=10.4.0
+
+# Video decoding, pose and hand landmarks.
+opencv-python-headless==4.10.0.84
+mediapipe==0.10.20
+
+# TFLite runtime for the handshape model.
+ai-edge-litert>=1.2.0
+
+# The landmark contract from the previous phase.
+onnxruntime==1.20.1

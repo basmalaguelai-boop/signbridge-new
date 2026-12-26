@@ -1,0 +1,7 @@
+# Training and dataset ingestion only. The inference image installs
+# requirements.txt; this file is for scripts that train or prepare data on a
+# separate machine.
+-r requirements.txt
+scikit-learn==1.5.2
+pyyaml==6.0.2
+tqdm==4.66.5

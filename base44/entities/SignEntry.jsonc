@@ -1,0 +1,115 @@
+{
+  "name": "SignEntry",
+  "type": "object",
+  "properties": {
+    "gloss": {
+      "type": "string",
+      "description": "The sign's gloss label, e.g. HELLO. Glosses are the label of a sign, never a claim that an English word has a direct ASL equivalent."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "fingerspelling",
+        "numbers",
+        "greetings",
+        "pronouns",
+        "verbs",
+        "adjectives",
+        "family",
+        "emotions",
+        "school",
+        "work",
+        "food",
+        "transport",
+        "health",
+        "shopping",
+        "technology",
+        "daily",
+        "questions",
+        "expressions",
+        "idioms"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "gray",
+        "blue",
+        "gray",
+        "pink",
+        "pink",
+        "yellow",
+        "yellow",
+        "green",
+        "blue",
+        "red",
+        "purple",
+        "gray",
+        "blue",
+        "purple",
+        "green",
+        "pink"
+      ]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "core",
+        "everyday",
+        "extended"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "core"
+    },
+    "status": {
+      "type": "string",
+      "description": "validated: confirmed against annotated data and a deployed model. experimental: the app can perform or read it, but it is not validated on unseen signers. unsupported: known vocabulary with no recognition data yet.",
+      "enum": [
+        "validated",
+        "experimental",
+        "unsupported"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "unsupported"
+    },
+    "source": {
+      "type": "string",
+      "description": "Where the evidence comes from: a dataset name, a local model, or an empty string when there is no training data yet."
+    },
+    "note": {
+      "type": "string",
+      "description": "An honest note about the sign's coverage, regional variation or missing data."
+    }
+  },
+  "required": [
+    "gloss",
+    "category",
+    "status"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

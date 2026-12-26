@@ -1,0 +1,77 @@
+{
+  "name": "ModelVersion",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The recognition module this version belongs to: isolated signs, fingerspelling, sentence translation or conversation interpretation."
+    },
+    "version": {
+      "type": "string",
+      "description": "Version tag of the deployed weights, e.g. bundled-0.1."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "deployed",
+        "evaluating",
+        "draft",
+        "unavailable"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray",
+        "red"
+      ],
+      "default": "draft"
+    },
+    "datasets": {
+      "type": "string",
+      "description": "Datasets the version was trained or evaluated on, with their licence state."
+    },
+    "accuracy": {
+      "type": "number",
+      "description": "Top-1 accuracy on the held-out signer split. Empty when no independent evaluation exists."
+    },
+    "sentenceAccuracy": {
+      "type": "number",
+      "description": "Sentence-level translation score (BLEU or exact match, as noted) on held-out conversations."
+    },
+    "latencyMs": {
+      "type": "number",
+      "description": "Median recognition latency measured in the app, in milliseconds."
+    },
+    "trainedAt": {
+      "type": "string",
+      "description": "ISO date of the last training run."
+    },
+    "notes": {
+      "type": "string",
+      "description": "What the version does, and what it cannot do yet."
+    }
+  },
+  "required": [
+    "name",
+    "version",
+    "status"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

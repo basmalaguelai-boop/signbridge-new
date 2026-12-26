@@ -1,0 +1,77 @@
+{
+  "name": "RecognitionLog",
+  "type": "object",
+  "properties": {
+    "gloss": {
+      "type": "string",
+      "description": "The label the recogniser produced. Landmarks and video are never stored here."
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Confidence of the reading, 0 to 1."
+    },
+    "latencyMs": {
+      "type": "number",
+      "description": "Milliseconds from the hand appearing to the reading being confirmed."
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "sign",
+        "letter",
+        "learned",
+        "external"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "gray"
+      ],
+      "default": "sign"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "uncertain",
+        "unsupported"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "accepted"
+    },
+    "roomCode": {
+      "type": "string",
+      "description": "Call room the reading happened in, when it happened in a call."
+    },
+    "language": {
+      "type": "string",
+      "description": "Output language the participant was reading at the time."
+    }
+  },
+  "required": [
+    "status"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
